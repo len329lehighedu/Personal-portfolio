@@ -434,6 +434,40 @@ footer span,
   background: var(--line-soft);
 }
 
+.project-in-progress {
+  scroll-margin-top: 84px;
+}
+
+.project-overview {
+  --overview-accent: rgba(86, 137, 255, .19);
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  padding: clamp(16px, 3vw, 26px);
+  min-height: max-content;
+  background: linear-gradient(145deg, var(--overview-accent), transparent 80%);
+}
+
+.network-overview {
+  --overview-accent: rgba(62, 164, 123, .19);
+}
+
+.project-overview figcaption {
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.project-overview ol,
+.project-overview ul {
+  padding-left: 1.35em;
+  font: 14px/1.5 'Inter', sans-serif;
+}
+
+.project-overview li + li {
+  margin-top: 6px;
+}
+
 .project-placeholder {
   display: flex;
   flex-direction: column;
