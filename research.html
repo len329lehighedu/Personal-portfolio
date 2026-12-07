@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reactive OCV Requests Across and Within Countries — Minh Ngo Le</title>
+  <title>Gaps in outbreak records before reactive OCV requests — Minh Ngo Le</title>
   <meta name="description"
-    content="A concise summary of first-author research currently under review on reactive oral cholera vaccine requests and recorded outbreak activity across 25 African countries.">
+    content="How recorded cholera activity relates to reactive oral cholera vaccine requests in 25 African countries, and whether zero recorded activity means no documented cholera.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -41,170 +41,231 @@
     </div>
   </div>
 
-  <header class="case-hero">
-    <div class="wrap">
-      <p class="case-eyebrow">First-author research · Under review · 2026</p>
-      <h1 class="case-title research-title">Reactive oral cholera vaccine requests are more strongly associated with recorded
-        outbreak activity between countries than within countries</h1>
-      <p class="case-intro">Emergency access to the global oral cholera vaccine stockpile requires a formal
-        request. We examined whether reactive requests are associated with average outbreak activity across
-        countries or deviations within countries.</p>
-      <p class="case-note">This page presents a concise summary of a manuscript currently under review. A
-        publication link will be added if it becomes available.</p>
-
-      <div class="case-stats">
-        <div class="case-stat"><strong>25</strong><span>African countries</span></div>
-        <div class="case-stat"><strong>1,650</strong><span>Country-months</span></div>
-        <div class="case-stat"><strong>58</strong><span>Reactive request-months</span></div>
-        <div class="case-stat"><strong>22</strong><span>Request-months audited</span></div>
-      </div>
+  <header class="case-hero paper-hero">
+    <div class="paper-col">
+      <p class="case-eyebrow">Research article · Under review</p>
+      <h1 class="paper-title">Gaps in outbreak records before reactive oral cholera vaccine requests, 25 African
+        countries</h1>
+      <p class="paper-authors">Le Minh Ngo and Hsuan-Wei Lee · Lehigh University</p>
+      <p class="paper-lede">How does recorded cholera activity relate to reactive oral cholera vaccine (OCV)
+        requests, and does zero recorded activity mean there was no documented cholera?</p>
+      <nav class="paper-toc" aria-label="On this page">
+        <a href="#audit">External audit</a>
+        <a href="#model">Between and within countries</a>
+        <a href="#methods">Methods</a>
+        <a href="https://zenodo.org/records/23897795" target="_blank" rel="noopener">Code and data ↗</a>
+      </nav>
     </div>
   </header>
 
-  <main class="case-main">
-    <section class="case-section reveal">
-      <p class="case-label">01 · Background</p>
-      <h2>Average activity across countries or deviations within countries?</h2>
-      <div class="case-copy">
-        <p>Request submission is distinct from approval, shipment, and vaccination. We examined whether reactive
-          requests were associated with countries' average recorded outbreak activity or with months when activity
-          deviated from a country's own average.</p>
-        <p>The analysis estimates associations, not outbreak-to-request delay. Recorded activity also needs to be
-          distinguished from underlying disease burden and from the information available when authorities consider
-          vaccination.</p>
+  <main class="paper-col">
+    <section class="paper-section paper-summary">
+      <div>
+        <h2>What was already known</h2>
+        <p>Formal requests precede emergency OCV approval and delivery. Previous research examined outbreak-related
+          vaccine allocation, but retrospective outbreak records may not capture all documented cholera activity.</p>
+      </div>
+      <div>
+        <h2>What this study adds</h2>
+        <p>Zero recorded activity did not rule out cholera. Of 22 reactive request-months with no activity recorded in
+          the preceding year, external reports documented cholera in the same country and period for 17. For three of
+          those 17, reports suggested a match to a specific request or campaign. Recorded activity was more strongly
+          associated with requests across countries than within them.</p>
       </div>
     </section>
 
-    <section class="case-section reveal">
-      <p class="case-label">02 · Methods</p>
-      <h2>A country-month analysis of recorded outbreak activity</h2>
-      <div class="case-copy">
-        <p>We linked outbreak records and OCV requests for 25 African countries during July 2013–December 2019. The
-          analysis covered July 2014–December 2019, allowing a 12-month lookback and yielding 1,650 country-months.</p>
-        <p>The predictor summed monthly counts of active outbreak records during the preceding 12 months, excluding
-          the outcome month. We separated each country's average logged activity from monthly deviations around that
-          average. The outcome was at least one dashboard-classified reactive request in a month.</p>
-      </div>
+    <section class="paper-section" id="audit">
+      <p class="case-label">External-documentation audit</p>
+      <h2>Zero recorded activity does not imply absence of cholera</h2>
+      <p>Of 1650 country-months, 58 (3.52%) had a reactive request. Among these, 22 (37.9%) had no recorded activity
+        in the preceding 12 months. External reports documented activity in the same country and period for 17 of
+        those 22.</p>
 
-      <div class="method-grid summary-methods">
-        <article class="method-card">
-          <h3>Primary model</h3>
-          <p>Logistic regression with between-country and within-country components included together.</p>
-        </article>
-        <article class="method-card">
-          <h3>Inference</h3>
-          <p>Country-clustered asymptotic 95% confidence intervals and wild cluster bootstrap p-values.</p>
-        </article>
-        <article class="method-card">
-          <h3>External audit</h3>
-          <p>Public reports were reviewed for every reactive request-month with no preceding recorded activity.</p>
-        </article>
-        <article class="method-card">
-          <h3>Robustness</h3>
-          <p>Multiple predictor windows, country samples, leave-one-country-out models, and sensitivity analyses.</p>
-        </article>
-      </div>
+      <figure class="units">
+        <div class="unit-grid" role="img"
+          aria-label="58 reactive request-months: 36 had recorded activity in the preceding 12 months. Of the 22 with none, 3 had a candidate request or campaign match, 14 had country-and-period documentation, and 5 had preceding activity not established.">
+          <i class="u-match"></i><i class="u-match"></i><i class="u-match"></i><i class="u-country"></i><i class="u-country"></i><i class="u-country"></i><i class="u-country"></i><i class="u-country"></i><i class="u-country"></i><i class="u-country"></i><i class="u-country"></i><i class="u-country"></i><i class="u-country"></i><i class="u-country"></i><i class="u-country"></i><i class="u-country"></i><i class="u-country"></i><i class="u-open"></i><i class="u-open"></i><i class="u-open"></i><i class="u-open"></i><i class="u-open"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i><i class="u-recorded"></i>
+        </div>
+        <figcaption>One square is one reactive request-month (58 in total).</figcaption>
+      </figure>
+
+      <dl class="evidence">
+        <div>
+          <dt><i class="u-match"></i><strong>3</strong> Candidate request or campaign match</dt>
+          <dd>Two matched submission date and dose quantity: Malawi (Mar 2015), Zambia (Mar 2016). One matched
+            quantity alone: Mozambique (Aug 2016).</dd>
+        </div>
+        <div>
+          <dt><i class="u-country"></i><strong>14</strong> Same country and period, no qualifying match</dt>
+          <dd>Burundi (Nov 2019); Mozambique (Apr 2015, Apr 2017, Mar 2019, Apr 2019); Niger (Jan 2016); Sudan (Sep
+            2019, Oct 2019); Tanzania (May 2015, Jun 2015); Zambia (Aug 2016, Apr 2019, Oct 2019); Zimbabwe (Sep
+            2018).</dd>
+        </div>
+        <div>
+          <dt><i class="u-open"></i><strong>5</strong> Preceding activity not established</dt>
+          <dd>Chad (Jul 2014), Ethiopia (Jul 2014), Sierra Leone (Aug 2019), South Sudan (Nov 2019), Sudan (Sep
+            2015). Insufficient documentation did not establish that cholera was absent.</dd>
+        </div>
+        <div>
+          <dt><i class="u-recorded"></i><strong>36</strong> Activity recorded in the linked series</dt>
+          <dd>Not part of the audit.</dd>
+        </div>
+      </dl>
+
+      <aside class="paper-example">
+        <h3>What a closer match can reveal: Zambia, March 2016</h3>
+        <p>Cholera was confirmed in Lusaka in February, and the ministry of health requested 598 131 doses on 24
+          March. Of the ten townships targeted for vaccination, nine had experienced high attack rates in earlier
+          epidemics. The tenth had a high incidence of suspected cholera when the request was submitted. A national
+          count for the preceding year conveys little about how those areas were selected.</p>
+      </aside>
     </section>
 
-    <section class="case-section reveal">
-      <p class="case-label">03 · Results</p>
-      <h2>The association was more evident across countries than within them</h2>
-      <div class="finding-grid">
-        <article class="finding-card primary">
-          <span class="result-label">Between countries</span>
-          <strong class="result-value">OR 1.56</strong>
-          <h3>Positive association</h3>
-          <p>95% CI [1.29, 1.88]; coefficient β = 0.443; wild-cluster bootstrap p &lt; 0.001.</p>
-        </article>
-        <article class="finding-card">
-          <span class="result-label">Within countries</span>
-          <strong class="result-value">OR 1.03</strong>
-          <h3>No association detected</h3>
-          <p>95% CI [0.82, 1.31]; coefficient β = 0.033; wild-cluster bootstrap p = 0.792.</p>
-        </article>
-      </div>
+    <section class="paper-section" id="model">
+      <p class="case-label">Main model</p>
+      <h2>Requests tracked average activity across countries; a within-country association was not detected</h2>
+      <p>Odds ratios for a reactive request in a given month, per one-unit increase in the corresponding component of
+        logged outbreak activity during the preceding 12 months.</p>
 
-      <div class="paper-finding reveal">
-        <strong>17 of 22</strong>
-        <p>audited request-months had external reports documenting cholera activity within the same country and
-          preceding window.</p>
-      </div>
+      <figure class="forest">
+        <div class="forest-row">
+          <div class="forest-name"><strong>Between countries</strong><span>OR 1.56 (95% CI 1.29–1.88)<br>bootstrap p
+              &lt; 0.001</span></div>
+          <div class="forest-track" aria-hidden="true">
+            <b style="left:58.2%;width:35.9%"></b><i class="between" style="left:76.3%"></i>
+          </div>
+        </div>
+        <div class="forest-row">
+          <div class="forest-name"><strong>Within countries</strong><span>OR 1.03 (95% CI 0.82–1.31)<br>bootstrap p =
+              0.792</span></div>
+          <div class="forest-track" aria-hidden="true">
+            <b style="left:15.1%;width:44.6%"></b><i class="within" style="left:36.8%"></i>
+          </div>
+        </div>
+        <div class="forest-axis" aria-hidden="true">
+          <div></div>
+          <div>
+            <span style="left:12.7%">0.8</span><span style="left:34%">1.0</span><span style="left:72.6%">1.5</span><span
+              style="left:100%">2.0</span>
+          </div>
+        </div>
+        <figcaption>Odds ratio, log scale. The dashed line marks 1 (no association). Confidence intervals are
+          asymptotic and country-clustered; p-values use the wild cluster bootstrap.</figcaption>
+      </figure>
 
-      <div class="case-copy">
-        <p>The difference between the between- and within-country coefficients was 0.410 (95% CI [0.170, 0.651];
-          bootstrap p = 0.022), supporting a stronger association between countries than within countries.</p>
-        <p>Between-country odds-ratio intervals excluded 1 in all 25 leave-one-country-out analyses. Within-country
-          intervals included 1 across sensitivity analyses.</p>
-      </div>
-    </section>
+      <p>The between-country log-odds coefficient (0.443) exceeded the within-country coefficient (0.033) by 0.410
+        (95% CI 0.170–0.651, bootstrap p = 0.022). For a one-unit increase in logged outbreak activity, the
+        within-country interval ranges from 18% lower to 31% higher odds of a reactive request and includes no
+        change.</p>
 
-    <section class="case-section reveal">
-      <p class="case-label">04 · Interpretation</p>
-      <h2>Recorded activity is not the same as information available in real time</h2>
-      <div class="case-copy">
-        <p>Reactive requests were associated with average recorded activity across countries; a within-country
-          association was not detected. The audit showed that zero activity in the linked series was not equivalent
-          to the absence of documented cholera.</p>
-        <p>Most supporting reports did not identify the specific outbreak or area that motivated a request. The audit
-          identifies differences in what the records capture, not necessarily errors in individual records.</p>
-      </div>
+      <figure class="case-figure">
+        <img src="images/ocv-figure-1a.png" width="1676" height="945" loading="lazy"
+          alt="Scatter plot of 25 countries: the share of months with a reactive request rises with the country mean of logged outbreak activity.">
+        <figcaption><strong>Fig. 1A. Across countries.</strong> Each circle is one of 25 countries observed over 66
+          months. The solid line is a descriptive linear fit; the dashed line marks the overall request-month rate of
+          3.52%.</figcaption>
+      </figure>
+      <figure class="case-figure">
+        <img src="images/ocv-figure-1b.png" width="1676" height="945" loading="lazy"
+          alt="Ten ordered groups of within-country deviation: country-adjusted request rates stay close to the overall rate, with a nearly flat fitted line.">
+        <figcaption><strong>Fig. 1B. Within countries.</strong> Group means of the country-adjusted request outcome
+          across ordered groups of within-country deviations in logged outbreak activity. Group 7 is the exact-zero
+          group. Transformed group means need not equal observed proportions.</figcaption>
+      </figure>
+
+      <h3>Robustness</h3>
       <ul class="case-list">
-        <li>The analysis cannot generally link a request to the outbreak or location it was intended to address.</li>
-        <li>Country-month aggregation can conceal highly localized cholera activity.</li>
-        <li>The panel contains only 25 country clusters and 58 reactive request-months.</li>
-        <li>The estimates are associations; they are not causal.</li>
-        <li>The 2014–2019 findings should not automatically be generalized to the later stockpile environment.</li>
+        <li>Between-country estimates remained positive across 1-, 3-, 6- and 12-month windows and all country
+          samples, while all within-country asymptotic 95% confidence intervals included zero.</li>
+        <li>Across all 25 leave-one-country-out analyses, the confidence interval for the between-country coefficient
+          lay entirely above zero. Omitting Ethiopia increased it from 0.443 to 0.494.</li>
+        <li>Excluding DR Congo, South Sudan and Nigeria together, the 12-month between-country coefficient fell from
+          0.443 to 0.291 (bootstrap p = 0.079).</li>
+      </ul>
+
+      <details class="paper-details">
+        <summary>Fig. 2. All windows, samples and outcomes</summary>
+        <figure class="case-figure">
+          <img src="images/ocv-figure-2.png" width="2048" height="2031" loading="lazy"
+            alt="Coefficient plot for reactive and all requests across four predictor windows and samples of 25, 23 and 22 countries.">
+          <figcaption>Log-odds coefficients with asymptotic country-clustered 95% confidence intervals, per one
+            reference standard deviation of each predictor component. Blue is between-country, orange is
+            within-country. The 23-country sample excludes DR Congo and South Sudan; the 22-country sample also
+            excludes Nigeria.</figcaption>
+        </figure>
+      </details>
+    </section>
+
+    <section class="paper-section" id="methods">
+      <p class="case-label">Methods</p>
+      <h2>A country-month panel, July 2014–December 2019</h2>
+      <dl class="paper-facts">
+        <div>
+          <dt>Data</dt>
+          <dd>OCV request, decision and delivery records from the Global Task Force on Cholera Control (GTFCC) OCV
+            Dashboard, and outbreak records from Zheng et al., for July 2013–December 2019.</dd>
+        </div>
+        <div>
+          <dt>Panel</dt>
+          <dd>25 African countries × 66 months = 1650 country-months, allowing 12 months of prior history.</dd>
+        </div>
+        <div>
+          <dt>Outcome</dt>
+          <dd>At least one dashboard-classified reactive request in the country-month.</dd>
+        </div>
+        <div>
+          <dt>Predictor</dt>
+          <dd>Monthly counts of active outbreak records summed over the preceding 12 months, excluding the outcome
+            month, transformed as X = ln(1 + activity).</dd>
+        </div>
+        <div>
+          <dt>Model</dt>
+          <dd>Pooled logistic regression separating each country’s mean from monthly deviations:
+            <span class="paper-formula">logit(p<sub>ct</sub>) = α + β<sub>B</sub> X̄<sub>c</sub> + β<sub>W</sub>
+              (X<sub>ct</sub> − X̄<sub>c</sub>)</span></dd>
+        </div>
+        <div>
+          <dt>Inference</dt>
+          <dd>Country-clustered 95% confidence intervals and restricted wild cluster bootstrap p-values (99 999
+            replications).</dd>
+        </div>
+        <div>
+          <dt>Audit</dt>
+          <dd>Targeted searches of public health, humanitarian and research reports, in English, for every reactive
+            request-month with no preceding recorded activity.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="paper-section">
+      <p class="case-label">Interpretation</p>
+      <h2>Assessing response timing requires linking requests to outbreaks</h2>
+      <p>Because the outbreak series missed cholera activity documented before some requests, the within-country
+        estimate leaves open whether requests were more likely when actual outbreak activity was higher than
+        usual.</p>
+      <ul class="case-list">
+        <li>Only request-months were reviewed, so the audit can neither estimate overall completeness nor tell whether
+          such gaps were more common before requests.</li>
+        <li>A single outbreak could fall within several lookback windows, so the 17 documented months need not
+          represent 17 distinct outbreaks.</li>
+        <li>Reports may share the series’ surveillance sources or describe events outside its inclusion criteria.</li>
+        <li>Only English-language content was reviewed.</li>
       </ul>
     </section>
 
-    <section class="case-section reveal">
-      <p class="case-label">05 · My contribution</p>
-      <h2>From data reconstruction to the manuscript under review</h2>
-      <div class="case-copy">
-        <p>As first author, I led data curation, formal analysis, investigation, visualization, and the original
-          manuscript draft. I reconstructed the country-month panel from 576 outbreak records and 88 OCV requests,
-          implemented the statistical workflow, and produced the figures and robustness analyses.</p>
-        <p>I also reviewed external documentation for all 22 reactive request-months with zero recorded activity in
-          the preceding year. Finding supporting reports for 17 turned the largest data limitation into a second
-          empirical finding while preserving the limits of request-specific linkage.</p>
-      </div>
-      <div class="method-grid contribution-grid">
-        <article class="method-card">
-          <h3>Data and analysis</h3>
-          <p>Panel reconstruction, between–within modeling, clustered inference, bootstrap tests, and sensitivity
-            analyses.</p>
-        </article>
-        <article class="method-card">
-          <h3>Investigation</h3>
-          <p>A source-by-source audit with explicit evidence categories, correspondence rules, and unresolved
-            uncertainty.</p>
-        </article>
-        <article class="method-card">
-          <h3>Communication</h3>
-          <p>First-author drafting, figure design, journal-format revisions, and integration of iterative research
-            feedback.</p>
-        </article>
-        <article class="method-card">
-          <h3>Reproducibility</h3>
-          <p>Derived datasets, coding documentation, analysis scripts, and plotting code released on Zenodo.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="case-section publication-section reveal">
-      <p class="case-label">06 · Publication</p>
-      <h2>Manuscript under review</h2>
-      <div class="case-copy">
-        <p>The manuscript is currently under review. A link to the published article will be added here if it becomes
-          available. The reproducibility materials are already public.</p>
-      </div>
+    <section class="paper-section">
+      <p class="case-label">My contribution</p>
+      <h2>First author</h2>
+      <p>I led data curation, formal analysis, investigation, visualization and the original manuscript draft. I
+        reconstructed the panel from 576 outbreak records and 88 OCV request records, and assigned the evidence
+        categories in the audit; Hsuan-Wei Lee reviewed the classifications and supporting sources.</p>
+      <p>The manuscript is under review. Derived datasets, coding documentation and Python scripts are already public.</p>
       <div class="publication-links">
         <a href="https://zenodo.org/records/23897795" target="_blank" rel="noopener">Code and data on Zenodo ↗</a>
-        <span class="publication-pending" aria-label="Publication link forthcoming">Article link forthcoming</span>
       </div>
     </section>
 
-    <section class="case-section case-cta reveal">
+    <section class="paper-section case-cta">
       <div>
         <p class="case-label">Next project</p>
         <h2>SINDy Equation-Discovery Module</h2>

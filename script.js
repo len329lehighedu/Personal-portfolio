@@ -1,10 +1,4 @@
-// ---------- Reveal on scroll ----------
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-}, { threshold: 0.15 });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-// ---------- Draggable & autoplay image carousels ----------
+// ---------- Draggable image carousels ----------
 function initCarousels() {
   document.querySelectorAll('.carousel').forEach(carousel => {
     let images = [];
@@ -23,24 +17,6 @@ function initCarousels() {
     carousel.appendChild(track);
 
     let dots = null;
-    let autoplayTimer = null;
-    let currentIdx = 0;
-    let direction = 1;
-
-    function startAutoplay() {
-      if (images.length <= 1) return;
-      autoplayTimer = setInterval(() => {
-        currentIdx += direction;
-        if (currentIdx >= images.length - 1) direction = -1;
-        if (currentIdx <= 0) direction = 1;
-        track.scrollTo({ left: track.clientWidth * currentIdx, behavior: 'smooth' });
-      }, 3400);
-    }
-
-    function stopAutoplay() {
-      if (autoplayTimer) clearInterval(autoplayTimer);
-    }
-
     if (images.length > 1) {
       dots = document.createElement('div');
       dots.className = 'carousel-dots';
@@ -48,10 +24,7 @@ function initCarousels() {
         const dot = document.createElement('div');
         dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
         dot.addEventListener('click', () => {
-          stopAutoplay();
           track.scrollTo({ left: track.clientWidth * i, behavior: 'smooth' });
-          currentIdx = i;
-          startAutoplay();
         });
         dots.appendChild(dot);
       });
@@ -59,16 +32,12 @@ function initCarousels() {
 
       track.addEventListener('scroll', () => {
         const idx = Math.round(track.scrollLeft / track.clientWidth);
-        currentIdx = idx;
         dots.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
       });
-
-      startAutoplay();
     }
 
     let isDown = false, startX = 0, scrollStart = 0;
     track.addEventListener('pointerdown', (e) => {
-      stopAutoplay();
       isDown = true;
       track.classList.add('dragging');
       startX = e.pageX;
@@ -84,37 +53,12 @@ function initCarousels() {
         if (isDown) {
           isDown = false;
           track.classList.remove('dragging');
-          startAutoplay();
         }
       });
     });
   });
 }
 initCarousels();
-
-// ---------- Animated counters ----------
-const counters = document.querySelectorAll('[data-count]');
-const countIO = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      const el = entry.target;
-      const target = parseFloat(el.dataset.count);
-      const decimals = parseInt(el.dataset.decimals || '0');
-      const suffix = el.dataset.suffix || '';
-      let cur = 0;
-      const step = target / 40;
-      const tick = () => {
-        cur += step;
-        if (cur >= target) { el.textContent = target.toFixed(decimals) + suffix; return; }
-        el.textContent = cur.toFixed(decimals) + suffix;
-        requestAnimationFrame(tick);
-      };
-      tick();
-      countIO.unobserve(el);
-    }
-  });
-}, { threshold: 0.4 });
-counters.forEach(c => countIO.observe(c));
 
 // ---------- Index nav: scrollspy ----------
 (function () {
