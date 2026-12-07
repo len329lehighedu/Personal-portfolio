@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Decisions on Contact Networks — Minh Ngo Le</title>
+  <meta name="description"
+    content="Research in progress on when communities should rotate attendance during an epidemic, combining network simulation, game theory, and reinforcement learning.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+
+<body>
+  <div class="case-topbar">
+    <div class="wrap topbar-inner">
+      <a href="index.html#attendance-network-research" class="case-back">← Back to selected work</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <header class="case-hero">
+    <div class="wrap">
+      <p class="case-eyebrow">Undergraduate research · In progress · November 2026 – present</p>
+      <h1 class="case-title research-title">When should a community stay home? Attendance recommendations that
+        people choose to follow</h1>
+      <p class="case-intro">Rotating schedules, where groups take turns attending in person, can slow an epidemic,
+        but they cost valuable contact and only work if people comply. I study when a recommender beats letting
+        everyone decide for themselves, using epidemic simulations on contact networks, game theory, and
+        reinforcement learning.</p>
+      <p class="case-note">This page summarizes ongoing work with a faculty advisor. Results are preliminary and may
+        change as the project develops.</p>
+
+      <div class="case-stats">
+        <div class="case-stat"><strong>200</strong><span>People in 8 communities</span></div>
+        <div class="case-stat"><strong>120</strong><span>Days per simulated epidemic</span></div>
+        <div class="case-stat"><strong>1,000</strong><span>Held-out runs per policy</span></div>
+        <div class="case-stat"><strong>12</strong><span>Rounds of results reports</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="case-main">
+    <section class="case-section reveal">
+      <p class="case-label">01 · Question</p>
+      <h2>Staying home protects everyone, but each person pays for it alone</h2>
+      <div class="case-copy">
+        <p>Attending in person gives people contact they value; it also exposes them and their neighbors to
+          infection. A planner can recommend who attends each day, but people compare the recommendation with their
+          own interest and may ignore it. A schedule that asks too much loses its followers, and once trust is gone
+          the schedule changes nothing.</p>
+        <p>The project asks which recommendations are worth following, how much they improve the group's outcome
+          over everyone acting in their own interest, and whether a learned policy can do better than simple,
+          explainable rules.</p>
+      </div>
+    </section>
+
+    <section class="case-section reveal">
+      <p class="case-label">02 · Model</p>
+      <h2>An epidemic, a daily attendance game, and people who may not comply</h2>
+      <div class="case-copy">
+        <p>Infection spreads only along contacts between people who both attend (an SIS model with daily infection
+          and recovery probabilities). Each active contact is worth <em>v</em> to each person; staying home costs
+          <em>c</em>; each infected person-day costs <em>L</em>. Above a threshold contact value
+          <em>v</em><sub>dom</sub>, attending is always in a person's own interest, so the interesting range lies
+          below it.</p>
+        <p>Each day the planner sends every person an attend or stay-home signal. Some people follow it; others
+          decide for themselves and copy neighbors whose choices paid off, so a recommender that repeatedly asks
+          people to give up contacts gradually loses its followers.</p>
+      </div>
+      <figure class="case-figure">
+        <img src="images/network-model.png" alt="Model diagram: two connected five-person communities, the daily
+          signal-and-attendance loop, and the gain from attending as a function of attending neighbors."
+          loading="lazy">
+        <figcaption>(a–b) Only contacts between attenders are active. (c) The daily loop: prevalence, signal,
+          follow-or-ignore, infection and recovery. (d) The private gain from attending falls with the number of
+          attending neighbors unless contacts are worth enough.</figcaption>
+      </figure>
+    </section>
+
+    <section class="case-section reveal">
+      <p class="case-label">03 · Approach</p>
+      <h2>From fixed schedules to rules and learned policies</h2>
+      <div class="case-copy">
+        <p>The project moved forward in rounds: each round's results led to the next set of questions from my
+          advisor. It started with schedule comparisons on random and community networks, then added payoffs and
+          equilibrium-based recommendations, then people who may not comply, and finally longer horizons with
+          outside introductions of infection, where the planner has to decide day by day.</p>
+      </div>
+
+      <div class="method-grid summary-methods">
+        <article class="method-card">
+          <h3>Network simulation</h3>
+          <p>Community networks of 200 people, with independent random streams for network, seeding, and epidemic,
+            so policies are compared on the same epidemics.</p>
+        </article>
+        <article class="method-card">
+          <h3>Game theory</h3>
+          <p>Correlated-equilibrium and pure-Nash recommenders that no follower would want to ignore, compared with
+            everyone acting alone.</p>
+        </article>
+        <article class="method-card">
+          <h3>Rules vs. learning</h3>
+          <p>Simple case-count rules against tabular RL and a shared PPO policy, with the same information given to
+            both.</p>
+        </article>
+        <article class="method-card">
+          <h3>Fair evaluation</h3>
+          <p>Each policy is picked on validation runs and judged on 20 new networks × 50 runs, with network-paired
+            bootstrap intervals.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="case-section reveal">
+      <p class="case-label">04 · Findings so far</p>
+      <h2>Rotate a community while it has cases, and let the value of contact set the bar</h2>
+
+      <div class="finding-grid">
+        <article class="finding-card primary">
+          <span class="result-label">Case-count rule</span>
+          <strong class="result-value">8 / 8</strong>
+          <h3>Best simple rule in every setting</h3>
+          <p>“Rotate a community on days it has at least one or two cases” beat everyone acting alone in all 20
+            held-out networks, while fixed rotation lost its followers.</p>
+        </article>
+        <article class="finding-card">
+          <span class="result-label">Imperfect surveillance</span>
+          <strong class="result-value">22–50%</strong>
+          <h3>Of the gain lost, but still ahead</h3>
+          <p>When only half the cases are detected, two days late, the rules lose part of their gain but still beat
+            the no-recommendation baseline in every network.</p>
+        </article>
+      </div>
+
+      <div class="case-copy">
+        <p><strong>Neighbor cases matter, in a direction set by contact value.</strong> When contact is worth less,
+          cases in neighboring communities should lower the bar and trigger earlier rotation. When contact is worth
+          more, they should raise it: rotating less keeps people following, which ends up preventing more
+          infections.</p>
+        <p><strong>Reinforcement learning works best as a discovery tool.</strong> A PPO policy trained from a
+          neutral start matched the best rule in all eight settings. With detected cases it found the “raise the
+          bar” pattern on its own, and a two-parameter rule written from its policy map recovered 77–93% of its
+          advantage. It did not find earlier rotation: diagnostics showed that 83–91% of the benefit goes to
+          other communities, so each community sees almost no private signal for it.</p>
+      </div>
+
+      <figure class="case-figure">
+        <img src="images/network-gain-over-nash.png" alt="Group payoff gain over everyone acting alone for each
+          policy family across contact values and outside-introduction rates, with true and detected case counts."
+          loading="lazy">
+        <figcaption>Gain in group payoff over the no-recommendation baseline (pure Nash), 200 people over 120 days,
+          with 95% network-paired intervals. Top: true case counts. Bottom: half of the cases detected, two days
+          late.</figcaption>
+      </figure>
+
+      <figure class="case-figure">
+        <img src="images/network-infection-contacts.png" alt="Infected person-days against active contacts per
+          person per day for each policy and contact value." loading="lazy">
+        <figcaption>The trade-off behind the payoffs: infected person-days against active contacts per person per
+          day for each policy, at four contact values.</figcaption>
+      </figure>
+    </section>
+
+    <section class="case-section reveal">
+      <p class="case-label">05 · My contribution</p>
+      <h2>Simulation code, experiment design, and a report for every round</h2>
+      <div class="case-copy">
+        <p>I wrote the simulation, game, and learning code in Python, designed and ran the experiments, and
+          reported each round's results to my advisor with complete tables and reproduction commands. I kept a
+          decision log for every model, parameter, and baseline choice so that any number can be traced back to the
+          data and code that produced it.</p>
+      </div>
+      <div class="method-grid contribution-grid">
+        <article class="method-card">
+          <h3>Modeling</h3>
+          <p>SIS on contact networks, attendance payoffs in aligned daily units, and follower and self-decider
+            behavior.</p>
+        </article>
+        <article class="method-card">
+          <h3>Optimization and RL</h3>
+          <p>Correlated-equilibrium linear programs, lookahead recommenders, tabular RL, and a PPO policy shared
+            across communities.</p>
+        </article>
+        <article class="method-card">
+          <h3>Experiment design</h3>
+          <p>Validation and held-out evaluation splits, matched controls, overnight batch runs, and paired bootstrap
+            intervals.</p>
+        </article>
+        <article class="method-card">
+          <h3>Communication</h3>
+          <p>Twelve results reports, paper-ready figures, and a one-page outline of the main results.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="case-section publication-section reveal">
+      <p class="case-label">06 · Status</p>
+      <h2>Ongoing research</h2>
+      <div class="case-copy">
+        <p>Current work tests whether the neighbor-aware rules hold on other networks and why a learner misses
+          earlier rotation. Figures and a paper outline are in progress; a link will be added here when a
+          manuscript is available.</p>
+      </div>
+      <div class="publication-links">
+        <span class="publication-pending" aria-label="Manuscript forthcoming">Manuscript in preparation</span>
+      </div>
+    </section>
+
+    <section class="case-section case-cta reveal">
+      <div>
+        <p class="case-label">Next project</p>
+        <h2>Reactive OCV Requests Across and Within Countries</h2>
+      </div>
+      <a href="research.html">View research case study →</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Minh Ngo Le</span>
+      <span>Research summary · In progress</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

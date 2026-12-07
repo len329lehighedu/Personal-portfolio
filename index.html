@@ -231,24 +231,23 @@
         </article>
 
         <article id="attendance-network-research" class="project project-in-progress reveal">
-          <figure class="project-visual project-overview network-overview">
-            <figcaption>Attendance scenarios studied</figcaption>
-            <ul>
-              <li>Full schedule compliance</li>
-              <li>Voluntary recommendations</li>
-              <li>Independent decisions</li>
-            </ul>
-          </figure>
+          <div class="project-visual carousel network-carousel" aria-label="Attendance research figures"
+            data-images='[
+            "images/network-model.png",
+            "images/network-gain-over-nash.png",
+            "images/network-infection-contacts.png"
+          ]'></div>
           <div class="project-body">
             <div class="project-meta">Research in progress</div>
             <h3 class="project-title">Attendance Decisions on Contact Networks</h3>
-            <p class="project-desc">I’m studying whether rotating attendance schedules can preserve valuable
-              in-person contact and reduce infection risk when people choose whether to attend. I use network
-              simulations and game-theoretic models to compare group outcomes with individual incentives to
-              follow an attendance recommendation.</p>
+            <p class="project-desc">When should a community stay home during an epidemic, if people can ignore the
+              recommendation? On simulated 200-person community networks, a simple rule (rotate a community while
+              it has cases) beat everyone acting alone in all 20 held-out networks, and a PPO policy matched it
+              from a neutral start.</p>
             <div class="project-tags">
-              <span>Network Science</span><span>Epidemic Modeling</span><span>Game Theory</span>
+              <span>Network Simulation</span><span>Game Theory</span><span>Reinforcement Learning</span>
             </div>
+            <a href="network.html" class="project-link">View research case study →</a>
           </div>
         </article>
       </section>
@@ -276,7 +275,9 @@
             <div class="tl-org">Computational Simulation &amp; Network Science Lab · Lehigh University</div>
             <p class="tl-desc">First-authored a research article currently under review. Reconstructed a
               1,650-country-month panel from 576 outbreaks and 88 OCV requests, led the statistical analysis and an
-              external-documentation audit, and released reproducible code and derived data on Zenodo.</p>
+              external-documentation audit, and released reproducible code and derived data on Zenodo. Also
+              model attendance recommendations on contact networks with epidemic simulation, game theory, and
+              reinforcement learning (PPO).</p>
           </div>
           <div class="tl-item reveal">
             <div class="tl-date">January 2026 — Present</div>
@@ -333,6 +334,7 @@
               <span>SINDy</span><span>Panel Data</span><span>Logistic Regression</span>
               <span>Between–Within Decomposition</span><span>Cluster-Robust Inference</span>
               <span>Wild Cluster Bootstrap</span><span>Observational Study Design</span>
+              <span>Epidemic Network Simulation</span><span>Game Theory</span><span>Reinforcement Learning (PPO)</span>
             </div>
           </div>
         </div>

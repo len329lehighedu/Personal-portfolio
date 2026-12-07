@@ -652,7 +652,8 @@ footer span,
   pointer-events: none;
 }
 
-.research-carousel .carousel-track img {
+.research-carousel .carousel-track img,
+.network-carousel .carousel-track img {
   object-fit: contain;
   padding: 8px;
   background: #fff;
@@ -668,7 +669,8 @@ footer span,
   background: #fff;
 }
 
-.research-carousel .carousel-dot {
+.research-carousel .carousel-dot,
+.network-carousel .carousel-dot {
   background: rgba(20, 20, 20, .28);
   border-color: rgba(20, 20, 20, .22);
 }
@@ -679,7 +681,8 @@ footer span,
   border-color: rgba(20, 20, 20, .22);
 }
 
-.research-carousel .carousel-dot.active {
+.research-carousel .carousel-dot.active,
+.network-carousel .carousel-dot.active {
   background: #141414;
 }
 
@@ -1023,6 +1026,34 @@ footer span {
 
 .case-copy p + p {
   margin-top: 14px;
+}
+
+.case-figure {
+  max-width: 860px;
+  margin-top: 38px;
+}
+
+.case-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: clamp(10px, 2vw, 22px);
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.case-figure figcaption {
+  max-width: 700px;
+  margin-top: 12px;
+  color: var(--fg-dim);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.case-copy + .case-figure,
+.case-figure + .case-figure {
+  margin-top: 30px;
 }
 
 .pipeline {
